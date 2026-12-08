@@ -9,6 +9,7 @@ import {
   faCarSide,
   faGlassWater,
   faMugHot,
+  faPhone,
 } from '@fortawesome/free-solid-svg-icons';
 import '../menu.css';
 import '../cart.css';
@@ -16,7 +17,6 @@ import { getApiBaseUrl } from '../lib/apiBaseUrl';
 import { squareVariationMap } from '../data/squareVariationMap';
 
 const API_BASE_URL = getApiBaseUrl();
-const THANKSGIVING_PICKUP_NOTE = 'Thanksgiving pre-order · Pickup November 25 by 2 PM';
 const SPECIALTY_COFFEE_PREPARATIONS = [
   {
     key: 'hot',
@@ -50,45 +50,59 @@ const LOADED_ENERGY_SIZE_OPTIONS = [
   { key: '20-oz', label: '20 oz', lookupName: 'Loaded Energy (20 oz)', variationId: 'S4PHLOMKZMYNWHTG64CBLEFO', fallbackAmount: 700 },
   { key: '32-oz', label: '32 oz', lookupName: 'Loaded Energy (32 oz)', variationId: '2CPEPVFU3XXQLC5GS7CGVR2V', fallbackAmount: 800 },
 ];
-const thanksgivingPreOrderItems = [
+const christmasMenuGroups = [
   {
-    name: 'Pumpkin Pie',
-    variationId: '25V2R7LMAAQTN5SFQU7TJPAN',
-    fallbackAmount: 2500,
-  },
-  {
-    name: 'Carrot Cake',
-    description: '8 inch · 3 layers',
-    variationId: 'UAXGS4GAP54A4KQQQ3YVN5G3',
-    fallbackAmount: 6500,
-    preorderOnly: true,
-  },
-  {
-    name: 'Brown Butter Pecan Cake',
-    description: '8 inch · 3 layers',
-    variationId: '7SUP6N44FVRWKHUDHCM74RTJ',
-    fallbackAmount: 6500,
-    preorderOnly: true,
-  },
-  {
-    name: 'Pumpkin Pie Cheesecake',
-    variationId: 'XCTRTZVC2WW456E24PT57DRY',
-    fallbackAmount: 6500,
-    preorderOnly: true,
-  },
-  {
-    name: 'Mini Butter Croissants',
-    options: [
-      { key: 'half-dozen', label: 'Half dozen', variationId: '4MJVXWDXBL3FIS7A6XLA7QNJ', fallbackAmount: 1000 },
-      { key: 'dozen', label: 'Dozen', variationId: 'JIRL32DOYUYM42M3BZVH4XPC', fallbackAmount: 1800 },
+    title: 'Cakes',
+    items: [
+      { name: '8-inch cake', description: 'Serves 16–20', price: '$65' },
+      { name: '6-inch cake', description: 'Serves 10–12', price: '$50' },
+    ],
+    notes: [
+      {
+        label: 'Flavors',
+        value: 'German Chocolate, Red Velvet, Vanilla, Chocolate, Carrot',
+      },
+      {
+        label: 'Fillings',
+        value: 'Cookie Butter, vanilla pudding, strawberry jam, cream cheese, Nutella',
+      },
     ],
   },
   {
-    name: 'Cookies',
-    flavors: ['Kitchen sink', 'Chocolate chunk', 'Snickerdoodle', 'Oatmeal'],
-    options: [
-      { key: 'half-dozen', label: 'Half dozen', variationId: 'BOTR62XDUWWRXESSFAXNLYDW', fallbackAmount: 1200 },
-      { key: 'dozen', label: 'Dozen', variationId: 'U4JY6NDESFWAFR77SM3RIFWN', fallbackAmount: 2400 },
+    title: 'Cinnamon Rolls',
+    items: [
+      { name: 'Half dozen', price: '$22' },
+      { name: 'Dozen', price: '$45' },
+    ],
+  },
+  {
+    title: 'Cheesecakes',
+    items: [
+      {
+        name: 'Little Debbie Cheesecake',
+        description: '9-inch / 12-inch',
+        price: '$65 / $80',
+      },
+      {
+        name: 'Biscoff Cheesecake',
+        description: '9-inch / 12-inch',
+        price: '$60 / $75',
+      },
+    ],
+  },
+  {
+    title: 'Christmas Candy',
+    items: [
+      {
+        name: 'Assorted Candy Tray',
+        description: 'Christmas Crack, Oreo balls, peanut butter balls, peppermint bark, chocolate fudge, and dipped pretzel rods',
+        price: '$30',
+      },
+      {
+        name: '16 oz container',
+        description: 'Pick one: Christmas Crack, Buckeyes, peppermint bark, Oreo balls, or chocolate/peanut butter fudge',
+        price: '$10',
+      },
     ],
   },
 ];
@@ -98,11 +112,11 @@ const sections = [
     title: 'Daily Bakes',
     dailyMenu: true,
     items: [
-      { name: 'Blueberry Scones', lookupName: 'Scone (Regular)', variationId: 'B26BFSNNVQMR2LTHWV75JJBH', fallbackAmount: 300 },
-      { name: 'Pumpkin Roll Slice', variationId: 'TQ7TU26C5LVCIJVCULF5RK7L', fallbackAmount: 300 },
-      { name: 'Chocolate Chip Banana Muffins', lookupName: 'Muffin (single)', variationId: 'YATUUQKWZKNHIJAL5PKKXWQH', fallbackAmount: 300 },
       { name: 'Chocolate Chip Cookies', lookupName: 'Cookie (Regular)', variationId: '7WCHB3ZABC72COZYGSSTF2SS', fallbackAmount: 250 },
-      { name: 'Ham & Swiss Croissants', lookupName: 'Croissant (specialty)', variationId: 'IU5OOQJJI5XQD3YQ2O7TFAEC', fallbackAmount: 500 },
+      { name: 'Sugar Cookies', lookupName: 'Cookie (Regular)', variationId: '7WCHB3ZABC72COZYGSSTF2SS', fallbackAmount: 250 },
+      { name: 'Blueberry Muffins', lookupName: 'Muffin (single)', variationId: 'YATUUQKWZKNHIJAL5PKKXWQH', fallbackAmount: 350 },
+      { name: 'Cran-Orange Scones', lookupName: 'Scone (Regular)', variationId: 'B26BFSNNVQMR2LTHWV75JJBH', fallbackAmount: 350 },
+      { name: 'Cardamom Bun', lookupName: 'Cardamom Bun (Regular)', variationId: 'MAZDPHBSIETUHIQYTPXSNFQM', fallbackAmount: 400 },
     ],
   },
   {
@@ -110,7 +124,7 @@ const sections = [
     dailyMenu: true,
     availableDays: [2], // Tuesday only
     items: [
-      { name: 'Cookie Butter Tres Leches', lookupName: 'Slice Of Cake (tres leches)', variationId: 'CZT35QGKBILYS3FD22RCHYAU', fallbackAmount: 500 },
+      { name: 'Little Debbie Cheesecake', lookupName: 'Slice Of Cake (cheesecake slice)', variationId: 'S3CPM4OGZKJPDIYCEPDLXQVM', fallbackAmount: 600 },
     ],
   },
   {
@@ -119,7 +133,6 @@ const sections = [
     availableDays: [3], // Wednesday only
     items: [
       { name: 'Apple Butter Danishes', lookupName: 'Danish (Regular)', variationId: 'NANPTO7A32H2D2STQDXD4CEI', fallbackAmount: 400 },
-      { name: 'Cinnamon Rolls', lookupName: 'Cinnamon Roll (Regular)', variationId: '4EVFHDZ3LHYZOXF4EOGMD3JZ', fallbackAmount: 500 },
     ],
   },
   {
@@ -127,7 +140,7 @@ const sections = [
     dailyMenu: true,
     availableDays: [4], // Thursday only
     items: [
-      { name: 'Little Debbie Christmas Tree Cheesecake Slice', lookupName: 'Slice Of Cake (cheesecake slice)', variationId: 'S3CPM4OGZKJPDIYCEPDLXQVM', fallbackAmount: 600 },
+      { name: 'Red Velvet Cake', lookupName: 'Slice Of Cake (3 layer/specialty)', variationId: 'XDNGFNGIS7L4ZOVUID3XGINS', fallbackAmount: 600 },
     ],
   },
   {
@@ -135,8 +148,8 @@ const sections = [
     dailyMenu: true,
     availableDays: [5], // Friday only
     items: [
-      { name: 'Little Debbie Christmas Tree Cheesecake Slice', lookupName: 'Slice Of Cake (cheesecake slice)', variationId: 'S3CPM4OGZKJPDIYCEPDLXQVM', fallbackAmount: 600 },
-      { name: 'Sun Dried Tomato & Feta Quiche', lookupName: 'Quiche Slice (single)', variationId: 'BJ6WQGCEQMZV2XAPYNUUH533', fallbackAmount: 350 },
+      { name: 'Bacon Cheddar Quiche', lookupName: 'Quiche Slice (single)', variationId: 'BJ6WQGCEQMZV2XAPYNUUH533', fallbackAmount: 350 },
+      { name: 'Cinnamon Rolls', lookupName: 'Cinnamon Roll (Regular)', variationId: '4EVFHDZ3LHYZOXF4EOGMD3JZ', fallbackAmount: 500 },
     ],
   },
   {
@@ -144,7 +157,7 @@ const sections = [
     dailyMenu: true,
     availableDays: [6], // Saturday only
     items: [
-      { name: 'Carrot Cake', lookupName: 'Slice Of Cake (3 layer/specialty)', variationId: 'XDNGFNGIS7L4ZOVUID3XGINS', fallbackAmount: 600 },
+      { name: 'Gingerbread Cake', lookupName: 'Slice Of Cake (square cake slice)', variationId: 'U3SL76SYEVT4DICUBJKXKSVB', fallbackAmount: 500 },
     ],
   },
   {
@@ -613,20 +626,20 @@ const getBakeryDateParts = (date = new Date()) => {
   );
 };
 
-const getThanksgivingPreOrderStatus = (date = new Date()) => {
+const getChristmasPreOrderStatus = (date = new Date()) => {
   const { month, day, hour, minute } = getBakeryDateParts(date);
-  const beforeOpening = month < 10;
-  const afterClosing = month > 11
-    || (month === 11 && (day > 19 || (day === 19 && ((hour * 60) + minute >= 17 * 60))));
+  const beforeOpening = month < 11;
+  const afterClosing = month === 12
+    && (day > 18 || (day === 18 && ((hour * 60) + minute >= 17 * 60)));
   const isOpen = !beforeOpening && !afterClosing;
 
   return {
     isOpen,
     label: isOpen
-      ? 'Pre-order'
+      ? 'Orders are open'
       : afterClosing
-        ? 'Pre-orders closed'
-        : 'Opens October 1',
+        ? 'Orders are closed'
+        : 'Opens in November',
   };
 };
 
@@ -773,12 +786,7 @@ const Menu = ({ onAddToCart, orderingStatus }) => {
   const [selectedCoffeePreparations, setSelectedCoffeePreparations] = useState({});
   const [selectedCoffeeSizes, setSelectedCoffeeSizes] = useState({});
   const [isPreOrderWindowOpen, setIsPreOrderWindowOpen] = useState(() => isWithinPreOrderWindow());
-  const [thanksgivingStatus, setThanksgivingStatus] = useState(() => getThanksgivingPreOrderStatus());
-  const [thanksgivingOptions, setThanksgivingOptions] = useState({
-    'Mini Butter Croissants': 'half-dozen',
-    Cookies: 'half-dozen',
-  });
-  const [cookieFlavor, setCookieFlavor] = useState('Kitchen sink');
+  const [christmasStatus, setChristmasStatus] = useState(() => getChristmasPreOrderStatus());
 
   useEffect(() => {
     let isMounted = true;
@@ -816,7 +824,7 @@ const Menu = ({ onAddToCart, orderingStatus }) => {
   useEffect(() => {
     const syncWindowState = () => {
       setIsPreOrderWindowOpen(isWithinPreOrderWindow());
-      setThanksgivingStatus(getThanksgivingPreOrderStatus());
+      setChristmasStatus(getChristmasPreOrderStatus());
     };
 
     const intervalId = window.setInterval(syncWindowState, 60_000);
@@ -1140,42 +1148,6 @@ const Menu = ({ onAddToCart, orderingStatus }) => {
     });
   };
 
-  const getThanksgivingSelection = (item) => {
-    const option = item.options?.find(
-      (candidate) => candidate.key === thanksgivingOptions[item.name],
-    ) || item.options?.[0] || item;
-    const live = findSquarePrice(squareLookup, null, option.variationId);
-
-    return {
-      option,
-      amount: live?.amount ?? option.fallbackAmount,
-      variationId: live?.variationId || option.variationId,
-    };
-  };
-
-  const handleThanksgivingPreOrder = (item) => {
-    if (!thanksgivingStatus.isOpen) {
-      return;
-    }
-
-    const selection = getThanksgivingSelection(item);
-    const optionLabel = item.options?.length ? selection.option.label : '';
-    const flavorLabel = item.flavors?.length ? cookieFlavor : '';
-    const cartDetails = [optionLabel, flavorLabel].filter(Boolean).join(' · ');
-
-    onAddToCart({
-      name: cartDetails ? `${item.name} (${cartDetails})` : item.name,
-      amount: selection.amount,
-      label: formatPriceLabel(selection.amount),
-      variationId: selection.variationId,
-      note: [THANKSGIVING_PICKUP_NOTE, flavorLabel ? `Flavor: ${flavorLabel}` : '']
-        .filter(Boolean)
-        .join(' · '),
-      isSeasonalPreOrder: true,
-      isUnavailableToday: false,
-    });
-  };
-
   const renderSizedDrinkItem = (item, key, drinkType) => {
     const { sizeOption, getOptionKey, isOrderable } = getSizedDrinkSelection(item);
     const canShowOrderControls =
@@ -1326,7 +1298,7 @@ const Menu = ({ onAddToCart, orderingStatus }) => {
               fontFamily: 'Playfair Display, serif',
             }}
           >
-            {thanksgivingStatus.isOpen ? '🦃 Thanksgiving Pre-Orders Open' : '⏰ Ordering Currently Closed'}
+            {christmasStatus.isOpen ? 'Christmas pre-orders are open' : 'Ordering is currently closed'}
           </p>
           <p
             style={{
@@ -1335,8 +1307,8 @@ const Menu = ({ onAddToCart, orderingStatus }) => {
               color: '#666',
             }}
           >
-            {thanksgivingStatus.isOpen
-              ? 'Daily ordering is closed, but Thanksgiving items can still be pre-ordered below.'
+            {christmasStatus.isOpen
+              ? 'Daily online ordering is closed, but Christmas orders can still be placed by phone.'
               : orderingStatus?.message || 'Orders are not available at this time.'}
           </p>
         </div>
@@ -1369,96 +1341,73 @@ const Menu = ({ onAddToCart, orderingStatus }) => {
         </p>
       ) : null}
 
-      <div className="thanksgiving-menu" aria-labelledby="thanksgiving-menu-heading">
-        <div className="thanksgiving-menu__eyebrow">BB&apos;s Bakery &amp; Cafe</div>
-        <div className="thanksgiving-menu__heading-row">
-          <span className="thanksgiving-menu__ornament" aria-hidden="true">✦</span>
-          <h3 id="thanksgiving-menu-heading">
-            Thanksgiving <span>Bakery Pre-Order Menu</span>
+      <article className="christmas-menu" aria-labelledby="christmas-menu-heading">
+        <span className="christmas-menu__sprig christmas-menu__sprig--left" aria-hidden="true" />
+        <span className="christmas-menu__sprig christmas-menu__sprig--right" aria-hidden="true" />
+
+        <header className="christmas-menu__header">
+          <div className="christmas-menu__eyebrow">BB&apos;s Bakery &amp; Cafe</div>
+          <p className="christmas-menu__status">{christmasStatus.label}</p>
+          <h3 id="christmas-menu-heading">
+            Christmas <span>Pre-Order Menu</span>
           </h3>
-          <span className="thanksgiving-menu__ornament" aria-hidden="true">✦</span>
-        </div>
-
-        <div className="thanksgiving-menu__items" role="list" aria-label="Thanksgiving pre-order items">
-          {thanksgivingPreOrderItems.map((item) => {
-            const selection = getThanksgivingSelection(item);
-
-            return (
-              <div className="thanksgiving-menu__item" role="listitem" key={item.name}>
-                <div className="thanksgiving-menu__item-copy">
-                  <h4>{item.name}</h4>
-                  {item.description ? <p>{item.description}</p> : null}
-                  {item.preorderOnly ? (
-                    <p className="thanksgiving-menu__preorder-only">
-                      Preorder only · Not available for 15-minute pickup
-                    </p>
-                  ) : null}
-                  {item.flavors?.length ? (
-                    <label className="thanksgiving-menu__field">
-                      <span>Flavor</span>
-                      <select
-                        value={cookieFlavor}
-                        onChange={(event) => setCookieFlavor(event.target.value)}
-                      >
-                        {item.flavors.map((flavor) => (
-                          <option key={flavor} value={flavor}>{flavor}</option>
-                        ))}
-                      </select>
-                    </label>
-                  ) : null}
-                  {item.options?.length ? (
-                    <label className="thanksgiving-menu__field">
-                      <span>Quantity</span>
-                      <select
-                        value={thanksgivingOptions[item.name] || item.options[0].key}
-                        onChange={(event) => setThanksgivingOptions((current) => ({
-                          ...current,
-                          [item.name]: event.target.value,
-                        }))}
-                      >
-                        {item.options.map((option) => (
-                          <option key={option.key} value={option.key}>
-                            {option.label} — {formatPriceLabel(
-                              findSquarePrice(squareLookup, null, option.variationId)?.amount
-                                ?? option.fallbackAmount,
-                            )}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  ) : null}
-                </div>
-                <div className="thanksgiving-menu__item-actions">
-                  <strong>{formatPriceLabel(selection.amount)}</strong>
-                  <button
-                    type="button"
-                    className="thanksgiving-menu__order-button"
-                    onClick={() => handleThanksgivingPreOrder(item)}
-                    disabled={!thanksgivingStatus.isOpen || !selection.variationId}
-                    aria-label={`${thanksgivingStatus.label} ${item.name}`}
-                  >
-                    <FontAwesomeIcon icon={faPlus} aria-hidden="true" />
-                    {thanksgivingStatus.label}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="thanksgiving-menu__details">
-          <h4>Thanksgiving Pre-Order Information</h4>
-          <p>
-            Pre-orders and custom orders can be placed by phone, DM, in person, or on our website.
-            Orders open <strong>October 1</strong> and close <strong>November 19 at 5 PM</strong>.
-            All orders must be paid for when booked and picked up <strong>November 25 by 2 PM</strong>.
+          <p className="christmas-menu__intro">
+            Sweeten your Christmas table with celebration cakes, cinnamon rolls,
+            cheesecakes, and handmade candy.
           </p>
-          <address>
-            <span>103 Main St., Pennington Gap, VA</span>
-            <a href="tel:+12765370189">276-537-0189</a>
-          </address>
+          <p className="christmas-menu__deadline">
+            Orders close December 18 at 5 PM
+          </p>
+        </header>
+
+        <div className="christmas-menu__groups">
+          {christmasMenuGroups.map((group) => (
+            <section className="christmas-menu__group" key={group.title}>
+              <h4><span>{group.title}</span></h4>
+              <div className="christmas-menu__items" role="list">
+                {group.items.map((item) => (
+                  <div className="christmas-menu__item" role="listitem" key={item.name}>
+                    <div>
+                      <h5>{item.name}</h5>
+                      {item.description ? <p>{item.description}</p> : null}
+                    </div>
+                    <strong>{item.price}</strong>
+                  </div>
+                ))}
+              </div>
+              {group.notes?.length ? (
+                <dl className="christmas-menu__notes">
+                  {group.notes.map((note) => (
+                    <div key={note.label}>
+                      <dt>{note.label}</dt>
+                      <dd>{note.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
+            </section>
+          ))}
         </div>
-      </div>
+
+        <footer className="christmas-menu__details">
+          <div>
+            <p className="christmas-menu__details-label">Christmas order details</p>
+            <p>
+              All orders must be paid for when booked to secure your order. Pick up on
+              <strong> December 24</strong> unless other arrangements have been made.
+            </p>
+          </div>
+          {christmasStatus.isOpen ? (
+            <a className="christmas-menu__order-link" href="tel:+12765370189">
+              <FontAwesomeIcon icon={faPhone} aria-hidden="true" />
+              Call 276-537-0189 to order
+            </a>
+          ) : (
+            <p className="christmas-menu__closed-note">Christmas orders are now closed.</p>
+          )}
+          <address>103 Main Street, Pennington Gap, VA</address>
+        </footer>
+      </article>
 
       {enrichedSections.some((section) => section.dailyMenu) ? (
         <div className="menu-content bakery-layout daily-menu-layout">
